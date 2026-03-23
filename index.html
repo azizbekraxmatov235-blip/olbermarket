@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLBER MARKET</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-logo">OM</div>
+        <div>
+          <div class="eyebrow">OLBER MARKET</div>
+          <h1>Web App Panel</h1>
+          <p id="roleText">Yuklanmoqda...</p>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-btn active" data-view="buyerView">🛒 Xaridor paneli</button>
+        <button class="nav-btn" data-view="sellerView">🏪 Seller paneli</button>
+        <button class="nav-btn" data-view="kingView">👑 King panel</button>
+      </div>
+
+      <div class="sidebar-note">
+        <strong>Bir sistema</strong>
+        <span>Bot va web app bir xil database bilan ishlaydi. Buyurtmalar chalkashmaydi.</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero glass">
+        <div>
+          <div class="hero-badge">Premium marketplace boshqaruvi</div>
+          <h2>Qora + oltin uslubdagi yagona OLBER tizimi</h2>
+          <p>Xaridor uchun oson, seller uchun statistik, king admin uchun qattiq nazorat. Reklama faqat king paneldan boshqariladi.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="refreshAll" class="gold-btn">Yangilash</button>
+          <button id="sendLocationBtn" class="soft-btn">Lokatsiya yuborish</button>
+        </div>
+      </section>
+
+      <div id="adBanner" class="ad-strip glass hidden"></div>
+
+      <section id="buyerView" class="view-block active">
+        <div class="section-grid two-col">
+          <div class="glass panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">1-bosqich</div>
+                <h3>Xarid boshlash</h3>
+              </div>
+              <span id="locationBadge" class="status-pill warn">Lokatsiya tekshirilmoqda</span>
+            </div>
+            <div id="buyerCategories" class="category-grid"></div>
+          </div>
+
+          <div class="glass panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">2-bosqich</div>
+                <h3>Yaqin ochiq do'konlar</h3>
+              </div>
+              <span id="radiusBadge" class="status-pill">Radius: —</span>
+            </div>
+            <div id="shopResults" class="stack-list empty-box">Avval bo'lim tanlang.</div>
+          </div>
+        </div>
+
+        <div class="section-grid two-col mt-18">
+          <div class="glass panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">3-bosqich</div>
+                <h3>Mahsulotlar</h3>
+              </div>
+              <input id="productSearch" class="search-input" placeholder="Mahsulot qidirish" />
+            </div>
+            <div id="productCategories" class="chip-row"></div>
+            <div id="productGrid" class="product-grid empty-box">Do'kon tanlang, shundan keyin mahsulotlar chiqadi.</div>
+          </div>
+
+          <div class="glass panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">4-bosqich</div>
+                <h3>Savatcha va checkout</h3>
+              </div>
+              <strong id="cartTotal">0 so'm</strong>
+            </div>
+            <div id="cartItems" class="stack-list empty-box">Savatcha bo'sh.</div>
+            <div class="form-grid">
+              <input id="customerName" placeholder="Ism-familya" />
+              <input id="customerPhone" placeholder="Telefon" />
+              <textarea id="customerAddress" placeholder="Manzil"></textarea>
+              <textarea id="customerNote" placeholder="Izoh"></textarea>
+              <button id="checkoutBtn" class="gold-btn wide-btn">Buyurtma berish</button>
+            </div>
+            <div class="panel-head mt-18"><h3>Buyurtmalarim</h3></div>
+            <div id="buyerOrders" class="stack-list empty-box">Buyurtmalar hali yo'q.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sellerView" class="view-block">
+        <div class="stats-grid">
+          <div class="glass stat-card"><span>Bugungi online</span><strong id="sTodayOnline">0</strong></div>
+          <div class="glass stat-card"><span>Bugungi offline</span><strong id="sTodayOffline">0</strong></div>
+          <div class="glass stat-card"><span>Bugungi jami</span><strong id="sTodayTotal">0 so'm</strong></div>
+          <div class="glass stat-card"><span>Oylik jami</span><strong id="sMonthTotal">0 so'm</strong></div>
+        </div>
+
+        <div class="section-grid two-col mt-18">
+          <div class="glass panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Seller</div><h3>Do'kon nazorati</h3></div>
+              <button id="toggleShopBtn" class="soft-btn">Holatni almashtirish</button>
+            </div>
+            <div id="sellerShopMeta" class="seller-box empty-box">Seller panel ochilishi uchun seller akkaunt kerak.</div>
+            <div class="form-grid mt-18">
+              <input id="shopNameInput" placeholder="Do'kon nomi" />
+              <input id="shopAddressInput" placeholder="Manzil" />
+              <input id="shopTypeInput" placeholder="Turi: grocery / pharmacy / construction" />
+              <input id="shopImageInput" placeholder="Rasm URL (ixtiyoriy)" />
+              <button id="saveShopProfileBtn" class="gold-btn wide-btn">Do'kon profilini saqlash</button>
+            </div>
+            <div class="panel-head mt-18"><h3>Offline savdo qo'shish</h3></div>
+            <div class="inline-form">
+              <input id="offlineAmount" placeholder="Summa" />
+              <input id="offlineNote" placeholder="Izoh" />
+              <button id="saveOfflineBtn" class="soft-btn">Qo'shish</button>
+            </div>
+          </div>
+
+          <div class="glass panel">
+            <div class="panel-head"><div><div class="eyebrow">Ichki aloqa</div><h3>Seller xabarlari</h3></div></div>
+            <div id="sellerNotices" class="stack-list empty-box">Hozircha ichki xabar yo'q.</div>
+          </div>
+        </div>
+
+        <div class="section-grid two-col mt-18">
+          <div class="glass panel">
+            <div class="panel-head"><div><div class="eyebrow">Buyurtmalar</div><h3>So'nggi buyurtmalar</h3></div></div>
+            <div id="sellerOrders" class="stack-list empty-box">Buyurtma yo'q.</div>
+          </div>
+          <div class="glass panel">
+            <div class="panel-head"><div><div class="eyebrow">Mahsulotlar</div><h3>Aktiv mahsulotlar</h3></div></div>
+            <div id="sellerProducts" class="stack-list empty-box">Mahsulotlar yo'q.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kingView" class="view-block">
+        <div class="stats-grid">
+          <div class="glass stat-card"><span>Aktiv userlar</span><strong id="kUsers">0</strong></div>
+          <div class="glass stat-card"><span>Sellerlar</span><strong id="kSellers">0</strong></div>
+          <div class="glass stat-card"><span>Bugungi buyurtma</span><strong id="kTodayOrders">0</strong></div>
+          <div class="glass stat-card"><span>Platforma jami</span><strong id="kTotalAmount">0 so'm</strong></div>
+        </div>
+
+        <div class="section-grid two-col mt-18">
+          <div class="glass panel">
+            <div class="panel-head"><div><div class="eyebrow">Reklama boshqaruvi</div><h3>Doimiy banner</h3></div></div>
+            <div class="form-grid">
+              <input id="adTitle" placeholder="Reklama sarlavhasi" />
+              <input id="adLink" placeholder="Havola (ixtiyoriy)" />
+              <textarea id="adBody" placeholder="Reklama matni"></textarea>
+              <input id="adImage" placeholder="Rasm URL (ixtiyoriy)" />
+              <button id="createAdBtn" class="gold-btn wide-btn">Reklama qo'shish</button>
+            </div>
+            <div id="adsList" class="stack-list mt-18 empty-box">Reklamalar yo'q.</div>
+          </div>
+
+          <div class="glass panel">
+            <div class="panel-head"><div><div class="eyebrow">Seller ichki aloqa</div><h3>Yopiq xabar yuborish</h3></div></div>
+            <div class="form-grid">
+              <input id="noticeTitle" placeholder="Xabar sarlavhasi" />
+              <input id="noticeTarget" placeholder="Seller Telegram ID (bo'sh qoldirilsa hammasiga)" />
+              <textarea id="noticeBody" placeholder="Xabar matni"></textarea>
+              <input id="noticeType" placeholder="Turi: info / reward / warning / block" />
+              <button id="sendNoticeBtn" class="gold-btn wide-btn">Seller xabarini yuborish</button>
+            </div>
+            <div id="noticeList" class="stack-list mt-18 empty-box">Ichki xabarlar yo'q.</div>
+          </div>
+        </div>
+
+        <div class="glass panel mt-18">
+          <div class="panel-head"><div><div class="eyebrow">Qattiq nazorat</div><h3>Sellerlar ro'yxati</h3></div></div>
+          <div id="sellerAdminList" class="stack-list empty-box">Sellerlar topilmadi.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
